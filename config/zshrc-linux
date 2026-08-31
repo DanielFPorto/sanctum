@@ -101,6 +101,10 @@ fi
 # Adicionar JAVA_HOME ao PATH
 export PATH="$JAVA_HOME/bin:$PATH"
 
+# Open links from WSL applications (gh, help commands) in the Windows browser.
+export BROWSER="explorer.exe"
+export GH_BROWSER="$BROWSER"
+
 # Powerlevel10k theme (via oh-my-zsh custom)
 [[ -f "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k/powerlevel10k.zsh-theme" ]] && \
     source "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k/powerlevel10k.zsh-theme"
