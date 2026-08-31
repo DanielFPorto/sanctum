@@ -269,7 +269,7 @@ else
 fi
 
 # Java 21 é obrigatório; 11 e 17 são opcionais para projetos legados.
-if [[ -d "/usr/lib/jvm/java-21-openjdk-amd64" ]]; then
+if dpkg-query -W -f='${Status}' openjdk-21-jdk 2>/dev/null | grep -q "install ok installed"; then
     check_pass "OpenJDK 21 disponível"
 else
     check_fail "OpenJDK 21 não instalado"
@@ -292,16 +292,16 @@ else
     check_fail "Clojure CLI não instalado"
 fi
 
-if command -v clojure-lsp &> /dev/null; then
-    check_pass "clojure-lsp instalado"
+if command -v clojure-lsp &> /dev/null && LSP_VERSION=$(clojure-lsp --version 2>/dev/null); then
+    check_pass "clojure-lsp $LSP_VERSION"
 else
-    check_fail "clojure-lsp não instalado"
+    check_fail "clojure-lsp ausente ou inválido"
 fi
 
-if command -v lein &> /dev/null; then
-    check_pass "Leiningen $(lein version 2>&1 | head -1)"
+if command -v lein &> /dev/null && LEIN_VERSION=$(lein version 2>/dev/null); then
+    check_pass "Leiningen $(echo "$LEIN_VERSION" | head -1)"
 else
-    check_fail "Leiningen não instalado"
+    check_fail "Leiningen ausente ou inválido"
 fi
 
 if command -v rlwrap &> /dev/null; then

@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -Eeuo pipefail
+
 # ╔═══════════════════════════════════════════════════════════════════╗
 # ║                                                                     ║
 # ║   ███████╗ █████╗ ███╗   ██╗ ██████╗████████╗██╗   ██╗███╗   ███╗  ║
@@ -280,13 +282,29 @@ fi
 
 # clojure-lsp
 if command -v clojure-lsp &> /dev/null; then
-    success "clojure-lsp já instalado"
-else
+    if clojure-lsp --version &> /dev/null; then
+        success "clojure-lsp já instalado"
+    else
+        warn "clojure-lsp existente está inválido; reinstalando..."
+        sudo rm -f /usr/local/bin/clojure-lsp
+    fi
+fi
+
+if ! command -v clojure-lsp &> /dev/null; then
     info "Instalando clojure-lsp..."
-    curl -L -o /tmp/clojure-lsp https://github.com/clojure-lsp/clojure-lsp/releases/latest/download/clojure-lsp-native-static-linux-amd64
-    chmod +x /tmp/clojure-lsp
-    sudo mv /tmp/clojure-lsp /usr/local/bin/
+    LSP_ARCHIVE="/tmp/clojure-lsp-native-static-linux-amd64.zip"
+    LSP_DIR="/tmp/clojure-lsp-install"
+    rm -rf "$LSP_DIR"
+    mkdir -p "$LSP_DIR"
+    curl -fL -o "$LSP_ARCHIVE" \
+        https://github.com/clojure-lsp/clojure-lsp/releases/latest/download/clojure-lsp-native-static-linux-amd64.zip
+    unzip -q -o "$LSP_ARCHIVE" -d "$LSP_DIR"
+    sudo install -m 0755 "$LSP_DIR/clojure-lsp" /usr/local/bin/clojure-lsp
+    rm -rf "$LSP_DIR" "$LSP_ARCHIVE"
+    clojure-lsp --version > /dev/null
     success "clojure-lsp instalado"
+else
+    success "clojure-lsp validado"
 fi
 
 # Leiningen (gerenciador de projetos Clojure - facilita REPL com nREPL)
