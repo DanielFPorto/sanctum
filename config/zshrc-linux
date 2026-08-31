@@ -35,6 +35,7 @@ setopt HIST_REDUCE_BLANKS        # Remove superfluous blanks before recording en
 setopt HIST_VERIFY               # Don't execute immediately upon history expansion.
 setopt HIST_BEEP                 # Beep when accessing nonexistent history.
 
+HISTFILE="$HOME/.zsh_history"   # persist history between terminal sessions
 HISTSIZE=10000000                # history size
 SAVEHIST=10000000                # history save size
 DISABLE_AUTO_TITLE="true"        # avoid window rename
