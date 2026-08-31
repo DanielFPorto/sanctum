@@ -336,7 +336,7 @@ section "Windows (Alacritty)"
 
 echo -e "  ${YELLOW}ℹ${NC}  Alacritty deve ser instalado no Windows, não no WSL2"
 echo -e "  ${YELLOW}ℹ${NC}  Execute no PowerShell: winget install Alacritty.Alacritty"
-echo -e "  ${YELLOW}ℹ${NC}  Config: %APPDATA%\\alacritty\\alacritty.toml"
+printf "  ${YELLOW}ℹ${NC}  Config: %%APPDATA%%\\alacritty\\alacritty.toml\n"
 
 # ============================================
 # Resumo

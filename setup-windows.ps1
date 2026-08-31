@@ -58,9 +58,22 @@ if ($packages.Count -gt 0) {
     }
 }
 
+if ($Terminal -in @("Alacritty", "Both")) {
+    $alacrittySource = Join-Path $PSScriptRoot "config\alacritty\alacritty-windows.toml"
+    $alacrittyDirectory = Join-Path $env:APPDATA "alacritty"
+    $alacrittyConfig = Join-Path $alacrittyDirectory "alacritty.toml"
+
+    if ((Test-Path $alacrittySource) -and -not (Test-Path $alacrittyConfig)) {
+        New-Item -ItemType Directory -Path $alacrittyDirectory -Force | Out-Null
+        Copy-Item -LiteralPath $alacrittySource -Destination $alacrittyConfig
+        Write-Host "Configuração inicial do Alacritty criada em $alacrittyConfig." -ForegroundColor Green
+    }
+
+    Write-Warning "Instale JetBrainsMono Nerd Font no Windows; fontes instaladas dentro do WSL não ficam disponíveis ao Alacritty."
+}
+
 Write-Host ""
 Write-Host "Próxima etapa:" -ForegroundColor Green
 Write-Host "1. Reinicie o Windows se solicitado."
 Write-Host "2. Abra $distribution e crie seu usuário Linux."
 Write-Host "3. Dentro do Ubuntu, execute os comandos da seção Windows/WSL do README."
-

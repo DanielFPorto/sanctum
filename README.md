@@ -189,6 +189,11 @@ cd ~/dev/github/sanctum
 winget install --id Alacritty.Alacritty -e
 ```
 
+Use `config/alacritty/alacritty-windows.toml` como
+`%APPDATA%\alacritty\alacritty.toml`. A JetBrainsMono Nerd Font precisa ser
+instalada no Windows; a cópia instalada dentro do WSL não é visível ao
+Alacritty.
+
 > 📖 Para instruções completas, veja o [Guia WSL2 + Alacritty](docs/wsl2-setup-guide.md)
 
 ---
