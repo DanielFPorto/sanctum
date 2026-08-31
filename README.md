@@ -153,26 +153,40 @@ Isso irá instalar **tudo automaticamente**:
 
 ### Windows (WSL2)
 
-Para Windows, usamos **WSL2** (Windows Subsystem for Linux) + **Alacritty**.
+Para Windows, usamos **WSL2** (Windows Subsystem for Linux). O **Windows
+Terminal** é o padrão recomendado; **Alacritty + tmux** continua disponível
+como alternativa minimalista.
 
 > 💡 **Recomendado para:** PCs com pouca RAM (4-8 GB) ou processadores mais fracos.
 
-**Passo 1:** Instalar WSL2 (no PowerShell como Admin):
+**Passo 1:** No PowerShell como Administrador:
 ```powershell
+wsl --update
 wsl --install -d Ubuntu-24.04
+```
+
+Se este repositório já estiver clonado no Windows, o bootstrap faz essa etapa e
+também instala o terminal escolhido:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\setup-windows.ps1
+.\setup-windows.ps1 -Terminal Alacritty
 ```
 
 **Passo 2:** Após reiniciar, abrir o Ubuntu e executar:
 ```bash
-sudo apt update && sudo apt install -y git curl
+sudo apt update
+sudo apt upgrade -y
+sudo apt install -y git curl
 git clone https://github.com/marquesa-lisp/sanctum.git ~/dev/github/sanctum
 cd ~/dev/github/sanctum
 ./install-windows.sh
 ```
 
-**Passo 3:** Instalar Alacritty no Windows (PowerShell):
+**Passo 3 (opcional):** Instalar Alacritty no Windows (PowerShell):
 ```powershell
-winget install Alacritty.Alacritty
+winget install --id Alacritty.Alacritty -e
 ```
 
 > 📖 Para instruções completas, veja o [Guia WSL2 + Alacritty](docs/wsl2-setup-guide.md)

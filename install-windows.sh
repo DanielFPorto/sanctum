@@ -251,10 +251,16 @@ else
     info "Instalando OpenJDK..."
 fi
 
-# Instalar múltiplas versões do Java
-sudo apt install -y openjdk-11-jdk openjdk-17-jdk openjdk-21-jdk
+# Java 21 é a base LTS do ambiente. Versões antigas são opcionais para
+# projetos legados: SANCTUM_INSTALL_LEGACY_JDKS=1 ./install-windows.sh
+sudo apt install -y openjdk-21-jdk
 
-success "OpenJDK 11, 17 e 21 instalados"
+if [[ "${SANCTUM_INSTALL_LEGACY_JDKS:-0}" == "1" ]]; then
+    info "Instalando JDKs legados (11 e 17)..."
+    sudo apt install -y openjdk-11-jdk openjdk-17-jdk
+fi
+
+success "OpenJDK 21 instalado"
 
 # ============================================
 # Passo 7: Clojure
@@ -311,7 +317,7 @@ if ls "$FONT_DIR"/*JetBrains* &> /dev/null 2>&1; then
 else
     info "Instalando JetBrains Mono Nerd Font..."
     cd /tmp
-    curl -fLO https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/JetBrainsMono.zip
+    curl -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
     unzip -o JetBrainsMono.zip -d "$FONT_DIR"
     rm -f JetBrainsMono.zip
     success "JetBrains Mono Nerd Font instalada"
@@ -323,7 +329,7 @@ if ls "$FONT_DIR"/*MesloLGS* &> /dev/null 2>&1; then
 else
     info "Instalando MesloLGS Nerd Font..."
     cd /tmp
-    curl -fLO https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/Meslo.zip
+    curl -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Meslo.zip
     unzip -o Meslo.zip -d "$FONT_DIR"
     rm -f Meslo.zip
     success "MesloLGS Nerd Font instalada"
@@ -417,7 +423,9 @@ echo ""
 info "Executando sanctum-doctor para verificar instalação..."
 echo ""
 
-"$SANCTUM_DIR/scripts/doctor-windows.sh"
+if ! "$SANCTUM_DIR/scripts/doctor-windows.sh"; then
+    warn "O diagnóstico encontrou pendências. Revise o resumo acima."
+fi
 
 # Mensagem final
 echo ""
@@ -438,7 +446,7 @@ echo -e "${CYAN}╔════════════════════�
 echo -e "${CYAN}║   📦 INSTALAR ALACRITTY NO WINDOWS:                               ║${NC}"
 echo -e "${CYAN}║                                                                     ║${NC}"
 echo -e "${CYAN}║   1. Abra o PowerShell no Windows e execute:                       ║${NC}"
-echo -e "${CYAN}║      winget install Alacritty.Alacritty                            ║${NC}"
+echo -e "${CYAN}║      winget install --id Alacritty.Alacritty -e                    ║${NC}"
 echo -e "${CYAN}║                                                                     ║${NC}"
 echo -e "${CYAN}║   2. Baixe a fonte JetBrainsMono Nerd Font:                        ║${NC}"
 echo -e "${CYAN}║      https://github.com/ryanoasis/nerd-fonts/releases              ║${NC}"

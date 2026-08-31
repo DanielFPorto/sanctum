@@ -268,12 +268,16 @@ else
     check_warn "JAVA_HOME não definido"
 fi
 
-# Verificar versões do OpenJDK
-for version in 11 17 21; do
+# Java 21 é obrigatório; 11 e 17 são opcionais para projetos legados.
+if [[ -d "/usr/lib/jvm/java-21-openjdk-amd64" ]]; then
+    check_pass "OpenJDK 21 disponível"
+else
+    check_fail "OpenJDK 21 não instalado"
+fi
+
+for version in 11 17; do
     if [[ -d "/usr/lib/jvm/java-$version-openjdk-amd64" ]]; then
-        check_pass "OpenJDK $version disponível"
-    else
-        check_warn "OpenJDK $version não instalado"
+        check_pass "OpenJDK $version disponível (legado)"
     fi
 done
 

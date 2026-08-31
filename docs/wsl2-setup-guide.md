@@ -28,7 +28,7 @@ Este guia ensina como configurar o Sanctum no Windows usando WSL2 + Alacritty.
 
 ---
 
-## Passo 1: Instalar WSL2
+## Passo 1: Preparar Windows e instalar WSL2
 
 ### 1.1 Abrir PowerShell como Administrador
 
@@ -38,10 +38,21 @@ Este guia ensina como configurar o Sanctum no Windows usando WSL2 + Alacritty.
 ### 1.2 Instalar WSL2 com Ubuntu
 
 ```powershell
+wsl --update
 wsl --install -d Ubuntu-24.04
 ```
 
-Aguarde a instalação. O computador pode precisar reiniciar.
+Se este repositório já estiver clonado no Windows, você pode automatizar essa
+etapa e a instalação do terminal executando, na raiz do repositório:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\setup-windows.ps1
+.\setup-windows.ps1 -Terminal Alacritty
+```
+
+O primeiro comando escolhe Windows Terminal; o segundo, Alacritty. Aguarde a
+instalação. O computador pode precisar reiniciar.
 
 ### 1.3 Configurar usuário
 
@@ -73,7 +84,9 @@ Deve mostrar:
 ### 2.2 Instalar git
 
 ```bash
-sudo apt update && sudo apt install -y git curl
+sudo apt update
+sudo apt upgrade -y
+sudo apt install -y git curl
 ```
 
 ### 2.3 Clonar e instalar Sanctum
@@ -102,7 +115,7 @@ Aguarde a instalação (pode demorar 5-10 minutos).
 Abra o **PowerShell** (não o Ubuntu!) e execute:
 
 ```powershell
-winget install Alacritty.Alacritty
+winget install --id Alacritty.Alacritty -e
 ```
 
 ### 3.2 Ou download manual
@@ -148,9 +161,9 @@ Cole o seguinte conteúdo no Notepad e salve:
 # ╚═══════════════════════════════════════════════════════════════════╝
 
 # Shell - Abre WSL2 automaticamente
-[shell]
+[terminal.shell]
 program = "wsl.exe"
-args = ["--cd", "~"]
+args = ["-d", "Ubuntu-24.04", "--cd", "~"]
 
 # Janela
 [window]
@@ -407,11 +420,11 @@ Verifique se o arquivo de config está correto:
 notepad "$env:APPDATA\alacritty\alacritty.toml"
 ```
 
-A seção `[shell]` deve ter:
+A seção `[terminal.shell]` deve ter:
 ```toml
-[shell]
+[terminal.shell]
 program = "wsl.exe"
-args = ["--cd", "~"]
+args = ["-d", "Ubuntu-24.04", "--cd", "~"]
 ```
 
 ### Fonte não aparece corretamente
